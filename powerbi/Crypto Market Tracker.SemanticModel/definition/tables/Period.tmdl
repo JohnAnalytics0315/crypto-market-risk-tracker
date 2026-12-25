@@ -1,0 +1,21 @@
+/// Time range picker for the dashboard. Not related to other tables.
+table Period
+	lineageTag: 9ad0edb1-71fb-488a-91a0-2f7b1b13dfa0
+
+	column Period
+		lineageTag: 47926ae6-73ee-49c5-ae77-e8fbe78de706
+		isNameInferred
+		sourceColumn: [Period]
+		sortByColumn: Days
+
+	column Days
+		isHidden
+		lineageTag: efbd5bd1-1bec-4e41-abc8-c5148030da33
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Days]
+
+	partition Period = calculated
+		mode: import
+		source = DATATABLE("Period", STRING, "Days", INTEGER, {{"30D", 30}, {"90D", 90}, {"1Y", 365}, {"All", 9999}})
+

@@ -1,0 +1,344 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "overview_ridges",
+  "position": {
+    "x": 0,
+    "y": 64,
+    "z": 1,
+    "height": 746,
+    "width": 880,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date",
+              "active": true,
+              "displayName": "date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Coin"
+                    }
+                  },
+                  "Property": "Symbol"
+                }
+              },
+              "queryRef": "Coin.Symbol",
+              "nativeQueryRef": "Symbol",
+              "active": true,
+              "displayName": "s"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Coin"
+                    }
+                  },
+                  "Property": "Coin"
+                }
+              },
+              "queryRef": "Coin.Coin",
+              "nativeQueryRef": "Coin",
+              "active": true,
+              "displayName": "name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Period Close"
+                }
+              },
+              "queryRef": "Key Measures.Period Close",
+              "nativeQueryRef": "Period Close",
+              "active": false,
+              "displayName": "close"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Date"
+                  }
+                },
+                "Property": "Date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"width\":880,\"height\":746,\"padding\":0,\"autosize\":\"none\",\"config\":{\"text\":{\"font\":\"Bahnschrift, ''Segoe UI'', sans-serif\"},\"axis\":{\"labelFont\":\"Bahnschrift, ''Segoe UI'', sans-serif\"}},\"signals\":[{\"name\":\"logos\",\"value\":{\"BTC\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iI2Y3OTMxYSIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMy4xODkgMTQuMDJjLjMxNC0yLjA5Ni0xLjI4My0zLjIyMy0zLjQ2NS0zLjk3NWwuNzA4LTIuODQtMS43MjgtLjQzLS42OSAyLjc2NWMtLjQ1NC0uMTE0LS45Mi0uMjItMS4zODUtLjMyNmwuNjk1LTIuNzgzTDE1LjU5NiA2bC0uNzA4IDIuODM5Yy0uMzc2LS4wODYtLjc0Ni0uMTctMS4xMDQtLjI2bC4wMDItLjAwOS0yLjM4NC0uNTk1LS40NiAxLjg0NnMxLjI4My4yOTQgMS4yNTYuMzEyYy43LjE3NS44MjYuNjM4LjgwNSAxLjAwNmwtLjgwNiAzLjIzNWMuMDQ4LjAxMi4xMS4wMy4xOC4wNTdsLS4xODMtLjA0NS0xLjEzIDQuNTMyYy0uMDg2LjIxMi0uMzAzLjUzMS0uNzkzLjQxLjAxOC4wMjUtMS4yNTYtLjMxMy0xLjI1Ni0uMzEzbC0uODU4IDEuOTc4IDIuMjUuNTYxYy40MTguMTA1LjgyOC4yMTUgMS4yMzEuMzE4bC0uNzE1IDIuODcyIDEuNzI3LjQzLjcwOC0yLjg0Yy40NzIuMTI3LjkzLjI0NSAxLjM3OC4zNTdsLS43MDYgMi44MjggMS43MjguNDMuNzE1LTIuODY2YzIuOTQ4LjU1OCA1LjE2NC4zMzMgNi4wOTctMi4zMzMuNzUyLTIuMTQ2LS4wMzctMy4zODUtMS41ODgtNC4xOTIgMS4xMy0uMjYgMS45OC0xLjAwMyAyLjIwNy0yLjUzOHptLTMuOTUgNS41MzhjLS41MzMgMi4xNDctNC4xNDguOTg2LTUuMzIuNjk1bC45NS0zLjgwNWMxLjE3Mi4yOTMgNC45MjkuODcyIDQuMzcgMy4xMXptLjUzNS01LjU2OWMtLjQ4NyAxLjk1My0zLjQ5NS45Ni00LjQ3LjcxN2wuODYtMy40NWMuOTc1LjI0MyA0LjExOC42OTYgMy42MSAyLjczM3oiLz48L3N2Zz4=\",\"ETH\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzYyN2VlYSIvPjxnIGZpbGw9IiNmZmYiPjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNMTYuNDk4IDR2OC44N2w3LjQ5NyAzLjM1eiIvPjxwYXRoIGQ9Ik0xNi40OTggNEw5IDE2LjIybDcuNDk4LTMuMzV6Ii8+PHBhdGggb3BhY2l0eT0iLjYiIGQ9Ik0xNi40OTggMjEuOTY4djYuMDI3TDI0IDE3LjYxNnoiLz48cGF0aCBkPSJNMTYuNDk4IDI3Ljk5NXYtNi4wMjhMOSAxNy42MTZ6Ii8+PHBhdGggb3BhY2l0eT0iLjIiIGQ9Ik0xNi40OTggMjAuNTczbDcuNDk3LTQuMzUzLTcuNDk3LTMuMzQ4eiIvPjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNOSAxNi4yMmw3LjQ5OCA0LjM1M3YtNy43MDF6Ii8+PC9nPjwvc3ZnPg==\",\"BNB\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iI2YzYmEyZiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMi4xMTYgMTQuNDA0TDE2IDEwLjUybDMuODg2IDMuODg2IDIuMjYtMi4yNkwxNiA2bC02LjE0NCA2LjE0NCAyLjI2IDIuMjZ6TTYgMTZsMi4yNi0yLjI2TDEwLjUyIDE2bC0yLjI2IDIuMjZMNiAxNnptNi4xMTYgMS41OTZMMTYgMjEuNDhsMy44ODYtMy44ODYgMi4yNiAyLjI1OUwxNiAyNmwtNi4xNDctNi4xNDd6TTIxLjQ4IDE2bDIuMjYtMi4yNkwyNiAxNmwtMi4yNiAyLjI2TDIxLjQ4IDE2ek0xOC4yOTMgMTZMMTYgMTguMjk0IDEzLjcwNSAxNiAxNiAxMy43MDZ6Ii8+PC9zdmc+\",\"XRP\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzIzMjkyZiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMy4wNyA4aDIuODlsLTYuMDE1IDUuOTU3YTUuNjIxIDUuNjIxIDAgMDEtNy44OSAwTDYuMDM1IDhIOC45M2w0LjU3IDQuNTIzYTMuNTU2IDMuNTU2IDAgMDA0Ljk5NiAwTDIzLjA3IDh6TTguODk1IDI0LjU2M0g2bDYuMDU1LTUuOTkzYTUuNjIxIDUuNjIxIDAgMDE3Ljg5IDBMMjYgMjQuNTYyaC0yLjg5NUwxOC41IDIwYTMuNTU2IDMuNTU2IDAgMDAtNC45OTYgMGwtNC42MSA0LjU2M3oiLz48L3N2Zz4=\",\"SOL\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNvbCIgeDE9IjAiIHkxPSIxIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzk5NDVmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE0ZjE5NSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjE2IiBmaWxsPSIjMGIwYjEyIi8+PHBhdGggZmlsbD0idXJsKCNzb2wpIiBkPSJNMTAuNSA4LjZIMjVsLTMuMiAzLjJINy4zek03LjMgMTQuNGgxNC41bDMuMiAzLjJIMTAuNXpNMTAuNSAyMC4ySDI1bC0zLjIgMy4ySDcuM3oiLz48L3N2Zz4=\",\"TRX\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iI2VmMDAyNyIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMS45MzIgOS45MTNMNy41IDcuMjU3bDcuNTk1IDE5LjExMiAxMC41ODMtMTIuODk0LTMuNzQ2LTMuNTYyem0tLjIzMiAxLjE3bDIuMjA4IDIuMDk5LTYuMDM4IDEuMDkzIDMuODMtMy4xOTJ6bS01LjE0MiAyLjk3M2wtNi4zNjQtNS4yNzggMTAuNDAyIDEuOTE0LTQuMDM4IDMuMzY0em0tLjQ1My45MzRsLTEuMDM4IDguNThMOS40NzIgOS40ODdsNi42MzMgNS41MDJ6bS45Ni40NTVsNi42ODctMS4yMS03LjY3IDkuMzQzLjk4My04LjEzM3oiLz48L3N2Zz4=\",\"ZEC\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iI2Y0YjcyOCIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMC40IDkuM2g0LjNWNi42aDIuNnYyLjdoNC4zdjNsLTYuNiA3LjRoNi42djNoLTQuM3YyLjdoLTIuNnYtMi43aC00LjN2LTNsNi42LTcuNGgtNi42eiIvPjwvc3ZnPg==\",\"DOGE\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iI2MyYTYzMyIvPjxwYXRoIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTExIDhoNi4yYzUgMCA4IDMuMiA4IDhzLTMgOC04IDhIMTF2LTYuNkg4LjZ2LTIuOEgxMXpNMTQuMiAxMXYzLjZoNHYyLjhoLTRWMjFoMi45YzMgMCA0LjktMS45IDQuOS01cy0xLjktNS00LjktNXoiLz48L3N2Zz4=\",\"LINK\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzJhNWFkYSIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjMiIGQ9Ik0xNiA4bDYuOSA0djhMMTYgMjRsLTYuOS00di04eiIvPjwvc3ZnPg==\",\"ADA\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzAwMzNhZCIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE5LjkwIiBjeT0iMTYuMDAiIHI9IjEuNzUiLz48Y2lyY2xlIGN4PSIxNy45NSIgY3k9IjE5LjM4IiByPSIxLjc1Ii8+PGNpcmNsZSBjeD0iMTQuMDUiIGN5PSIxOS4zOCIgcj0iMS43NSIvPjxjaXJjbGUgY3g9IjEyLjEwIiBjeT0iMTYuMDAiIHI9IjEuNzUiLz48Y2lyY2xlIGN4PSIxNC4wNSIgY3k9IjEyLjYyIiByPSIxLjc1Ii8+PGNpcmNsZSBjeD0iMTcuOTUiIGN5PSIxMi42MiIgcj0iMS43NSIvPjxjaXJjbGUgY3g9IjIyLjA2IiBjeT0iMTkuNTAiIHI9IjEuMjUiLz48Y2lyY2xlIGN4PSIxNi4wMCIgY3k9IjIzLjAwIiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iOS45NCIgY3k9IjE5LjUwIiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iOS45NCIgY3k9IjEyLjUwIiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iMTYuMDAiIGN5PSI5LjAwIiByPSIxLjI1Ii8+PGNpcmNsZSBjeD0iMjIuMDYiIGN5PSIxMi41MCIgcj0iMS4yNSIvPjxjaXJjbGUgY3g9IjI1LjAwIiBjeT0iMTYuMDAiIHI9IjAuOTUiLz48Y2lyY2xlIGN4PSIyMC41MCIgY3k9IjIzLjc5IiByPSIwLjk1Ii8+PGNpcmNsZSBjeD0iMTEuNTAiIGN5PSIyMy43OSIgcj0iMC45NSIvPjxjaXJjbGUgY3g9IjcuMDAiIGN5PSIxNi4wMCIgcj0iMC45NSIvPjxjaXJjbGUgY3g9IjExLjUwIiBjeT0iOC4yMSIgcj0iMC45NSIvPjxjaXJjbGUgY3g9IjIwLjUwIiBjeT0iOC4yMSIgcj0iMC45NSIvPjxjaXJjbGUgY3g9IjI2LjA1IiBjeT0iMjEuODAiIHI9IjAuNyIvPjxjaXJjbGUgY3g9IjE2LjAwIiBjeT0iMjcuNjAiIHI9IjAuNyIvPjxjaXJjbGUgY3g9IjUuOTUiIGN5PSIyMS44MCIgcj0iMC43Ii8+PGNpcmNsZSBjeD0iNS45NSIgY3k9IjEwLjIwIiByPSIwLjciLz48Y2lyY2xlIGN4PSIxNi4wMCIgY3k9IjQuNDAiIHI9IjAuNyIvPjxjaXJjbGUgY3g9IjI2LjA1IiBjeT0iMTAuMjAiIHI9IjAuNyIvPjwvZz48L3N2Zz4=\"}},{\"name\":\"words\",\"value\":[\"No\",\"One\",\"Two\",\"Three\",\"Four\",\"Five\",\"Six\",\"Seven\",\"Eight\",\"Nine\",\"Ten\"]},{\"name\":\"ext\",\"update\":\"data(''ext'')[0]\"},{\"name\":\"k\",\"update\":\"ext?min(66/max(ext.hi,.02),56/max(-ext.lo,.02)):1\"},{\"name\":\"days\",\"update\":\"ext?(ext.d1-ext.d0)/864e5:365\"},{\"name\":\"wins\",\"update\":\"data(''won'').length\"},{\"name\":\"top\",\"update\":\"data(''end'').length?data(''end'')[0]:{name:'''',ret:0}\"},{\"name\":\"per\",\"update\":\"days<=31?''30 days'':days<=91?''90 days'':days<=366?''12 months'':''all years''\"},{\"name\":\"hx\",\"value\":null,\"on\":[{\"events\":\"mousemove\",\"update\":\"x()>=126&&x()<=692?x():null\"},{\"events\":\"mouseout\",\"update\":\"null\"}]},{\"name\":\"day\",\"update\":\"hx==null||!ext?null:+ext.d0+(hx-126)/566*(ext.d1-ext.d0)\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"d\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.close)\"},{\"type\":\"window\",\"sort\":{\"field\":\"date\",\"order\":\"ascending\"},\"ops\":[\"first_value\",\"row_number\"],\"fields\":[\"close\",null],\"as\":[\"c0\",\"i\"],\"params\":[null,null],\"groupby\":[\"s\"]},{\"type\":\"joinaggregate\",\"ops\":[\"count\"],\"fields\":[null],\"as\":[\"n\"],\"groupby\":[\"s\"]},{\"type\":\"formula\",\"expr\":\"log(datum.close/datum.c0)\",\"as\":\"v\"},{\"type\":\"formula\",\"expr\":\"datum.v>0\",\"as\":\"up\"}]},{\"name\":\"ext\",\"source\":\"d\",\"transform\":[{\"type\":\"aggregate\",\"groupby\":[],\"ops\":[\"min\",\"max\",\"min\",\"max\"],\"fields\":[\"v\",\"v\",\"date\",\"date\"],\"as\":[\"lo\",\"hi\",\"d0\",\"d1\"]}]},{\"name\":\"end\",\"source\":\"d\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.i==datum.n\"},{\"type\":\"window\",\"sort\":{\"field\":\"v\",\"order\":\"descending\"},\"ops\":[\"row_number\"],\"fields\":[null],\"as\":[\"rank\"],\"params\":[null]},{\"type\":\"formula\",\"expr\":\"222+(datum.rank-1)*55\",\"as\":\"b\"},{\"type\":\"formula\",\"expr\":\"exp(datum.v)-1\",\"as\":\"ret\"},{\"type\":\"collect\",\"sort\":{\"field\":\"rank\"}}]},{\"name\":\"p\",\"source\":\"d\",\"transform\":[{\"type\":\"lookup\",\"from\":\"end\",\"key\":\"s\",\"fields\":[\"s\"],\"values\":[\"b\"],\"as\":[\"b\"]},{\"type\":\"formula\",\"expr\":\"ext?126+566*(datum.date-ext.d0)/max(1,ext.d1-ext.d0):0\",\"as\":\"x\"},{\"type\":\"formula\",\"expr\":\"datum.b-datum.v*k\",\"as\":\"y\"},{\"type\":\"formula\",\"expr\":\"''M''+format(datum.x,''.2f'')+'',''+datum.b+''V''+format(datum.y,''.2f'')\",\"as\":\"seg\"}]},{\"name\":\"hatch\",\"source\":\"p\",\"transform\":[{\"type\":\"aggregate\",\"groupby\":[\"s\",\"up\"],\"ops\":[\"values\"],\"fields\":[\"seg\"],\"as\":[\"items\"]},{\"type\":\"formula\",\"expr\":\"join(pluck(datum.items,''seg''),'''')\",\"as\":\"path\"}]},{\"name\":\"won\",\"source\":\"end\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.ret>=.005\"}]},{\"name\":\"at\",\"source\":\"p\",\"transform\":[{\"type\":\"formula\",\"expr\":\"day==null?(ext?ext.d1:0)-datum.date:abs(datum.date-day)\",\"as\":\"gap\"},{\"type\":\"joinaggregate\",\"ops\":[\"min\"],\"fields\":[\"gap\"],\"as\":[\"near\"],\"groupby\":[\"s\"]},{\"type\":\"filter\",\"expr\":\"datum.gap==datum.near\"},{\"type\":\"formula\",\"expr\":\"exp(datum.v)-1\",\"as\":\"ret\"}]}],\"scales\":[{\"name\":\"x\",\"type\":\"time\",\"domain\":{\"data\":\"d\",\"field\":\"date\"},\"range\":[126,692]}],\"marks\":[{\"type\":\"group\",\"encode\":{\"update\":{\"x\":{\"value\":0},\"y\":{\"value\":-64}}},\"marks\":[{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":114},\"text\":{\"signal\":\"wins==1?top.name+'' climbed ''+format(top.ret,''.0%'')+''. No other coin gained.'':wins==10?''All ten coins gained.'':wins==0?''No coin gained.'':words[wins]+'' of ten coins gained.''\"},\"fontSize\":{\"value\":24},\"fill\":{\"value\":\"#eaf6ee\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":138},\"text\":{\"signal\":\"days>366?''Each row is one coin over all years, measured from its first price in the data.'':''Each row is one coin over ''+per+'', measured from its price ''+(days>91?''a year'':per)+'' ago.''\"},\"fontSize\":{\"value\":13.5},\"fill\":{\"value\":\"#9dbdb0\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":778},\"y\":{\"value\":172},\"text\":{\"signal\":\"day==null?''Price'':timeFormat(day,''%-d %b %Y'')\"},\"fontSize\":{\"value\":12},\"fill\":{\"value\":\"#9dbdb0\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":850},\"y\":{\"value\":172},\"text\":{\"signal\":\"per==''all years''?''All years'':per\"},\"fontSize\":{\"value\":12},\"fill\":{\"value\":\"#9dbdb0\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"right\"}}}},{\"type\":\"rule\",\"encode\":{\"update\":{\"x\":{\"value\":126},\"y\":{\"signal\":\"datum.b\"},\"x2\":{\"value\":692},\"y2\":{\"signal\":\"datum.b\"},\"stroke\":{\"value\":\"#2a5247\"},\"strokeWidth\":{\"value\":1}}},\"from\":{\"data\":\"end\"}},{\"type\":\"path\",\"encode\":{\"update\":{\"path\":{\"signal\":\"datum.path\"},\"stroke\":{\"signal\":\"datum.up?''#b4f2cf'':''#ff7fb3''\"},\"strokeWidth\":{\"value\":0.8},\"fill\":{\"value\":\"transparent\"},\"opacity\":{\"value\":0.72}}},\"from\":{\"data\":\"hatch\"}},{\"type\":\"group\",\"from\":{\"facet\":{\"name\":\"row\",\"data\":\"p\",\"groupby\":\"s\"}},\"marks\":[{\"type\":\"line\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x\"},\"y\":{\"signal\":\"datum.y\"},\"stroke\":{\"value\":\"#eaf6ee\"},\"strokeWidth\":{\"value\":1.5},\"strokeJoin\":{\"value\":\"round\"},\"strokeCap\":{\"value\":\"round\"}}},\"from\":{\"data\":\"row\"}}]},{\"type\":\"symbol\",\"encode\":{\"update\":{\"x\":{\"value\":60},\"y\":{\"signal\":\"datum.b\"},\"size\":{\"value\":973.4399999999999},\"fill\":{\"value\":\"#eaf6ee\"}}},\"from\":{\"data\":\"end\"}},{\"type\":\"image\",\"encode\":{\"update\":{\"url\":{\"signal\":\"logos[datum.s]\"},\"x\":{\"value\":60},\"y\":{\"signal\":\"datum.b\"},\"width\":{\"value\":28},\"height\":{\"value\":28},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"}}},\"from\":{\"data\":\"end\"}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":82},\"y\":{\"signal\":\"datum.b+5\"},\"text\":{\"signal\":\"datum.s\"},\"fontSize\":{\"value\":13},\"fill\":{\"value\":\"#eaf6ee\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"left\"}}},\"from\":{\"data\":\"end\"}},{\"type\":\"rule\",\"encode\":{\"update\":{\"x\":{\"signal\":\"hx==null?0:hx\"},\"y\":{\"value\":160},\"x2\":{\"signal\":\"hx==null?0:hx\"},\"y2\":{\"value\":776},\"stroke\":{\"value\":\"#eaf6ee\"},\"strokeWidth\":{\"value\":1},\"opacity\":{\"signal\":\"hx==null?0:.55\"}}},\"interactive\":false},{\"type\":\"symbol\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x\"},\"y\":{\"signal\":\"datum.y\"},\"size\":{\"value\":38},\"fill\":{\"value\":\"#eaf6ee\"},\"stroke\":{\"value\":\"#0e2f28\"},\"strokeWidth\":{\"value\":1.5},\"opacity\":{\"signal\":\"hx==null?0:1\"}}},\"from\":{\"data\":\"at\"},\"interactive\":false},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":778},\"y\":{\"signal\":\"datum.b+5\"},\"text\":{\"signal\":\"(datum.close>=1e12?''$''+format(datum.close/1e12,'',.2f'')+''T'':datum.close>=1e9?''$''+format(datum.close/1e9,'',.1f'')+''B'':datum.close>=1e6?''$''+format(datum.close/1e6,'',.1f'')+''M'':datum.close>=1000?''$''+format(datum.close,'',.0f''):datum.close>=1?''$''+format(datum.close,'',.2f''):''$''+format(datum.close,''.4f''))\"},\"fontSize\":{\"value\":14},\"fill\":{\"value\":\"#eaf6ee\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"right\"}}},\"from\":{\"data\":\"at\"}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":850},\"y\":{\"signal\":\"datum.b+5\"},\"text\":{\"signal\":\"(round(abs(datum.ret)*100)==0?'''':datum.ret>0?''+'':''−'')+format(abs(datum.ret)*100,'',.0f'')+''%''\"},\"fontSize\":{\"signal\":\"datum.ret>=10?13.5:16\"},\"fill\":{\"signal\":\"datum.ret>=.005?''#b4f2cf'':datum.ret<=-.005?''#ff7fb3'':''#eaf6ee''\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"right\"}}},\"from\":{\"data\":\"at\"}},{\"type\":\"group\",\"encode\":{\"update\":{\"height\":{\"value\":792},\"width\":{\"value\":10}}},\"axes\":[{\"orient\":\"bottom\",\"scale\":\"x\",\"domain\":false,\"ticks\":false,\"grid\":false,\"tickCount\":{\"signal\":\"days>91&&days<=366?12:6\"},\"format\":{\"signal\":\"days<=91?''%-d %b'':days<=366?''%b'':''%Y''\"},\"labelColor\":\"#9dbdb0\",\"labelFontSize\":12,\"labelPadding\":0,\"labelBaseline\":\"alphabetic\",\"labelOverlap\":true,\"labelFlush\":false}]}]}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "746D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "880D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"date\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"s\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"name\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"close\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Price change of the 10 coins in the selected period, one row per coin'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

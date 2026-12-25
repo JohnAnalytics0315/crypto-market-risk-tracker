@@ -1,0 +1,101 @@
+table Date
+	lineageTag: 373e40fe-7fc1-5f6f-9ddb-809696588a12
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 4b7baf16-b8e4-5037-b39a-0f4ef2bf7948
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e3ce569-47a9-5fd8-a622-71712fc2d100
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: 097a02f4-119e-5aa9-a754-0691e88a70c2
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48aafd4d-16ec-5aa9-83e1-fa22fe295cfe
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: 73561622-58fe-5624-b0a0-ef6a90969619
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 988bfe74-df17-59ee-95b5-41d6171afad2
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = User
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 36576d4a-3e08-50e8-a6e9-04a3e71242ef
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Weekday Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c88e7d78-17f7-52c5-963a-a7284ac51099
+		summarizeBy: none
+		sourceColumn: weekday_number
+
+		annotation SummarizationSetBy = User
+
+	column Weekday
+		dataType: string
+		lineageTag: 2790b444-6975-58ab-b560-b822efe0ae77
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: 'Weekday Number'
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectFolder & "\data\export\dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Selected = Table.SelectColumns(Promoted, {"date", "year", "quarter", "month_number", "month_name", "year_month", "week_start", "weekday_number", "weekday_name"}),
+					Typed = Table.TransformColumnTypes(Selected, {{"date", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_number", Int64.Type}, {"month_name", type text}, {"year_month", type text}, {"week_start", type date}, {"weekday_number", Int64.Type}, {"weekday_name", type text}}, "en-US")
+				in
+					Typed
+

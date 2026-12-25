@@ -1,0 +1,5 @@
+expression ProjectFolder = "C:\Users\PC\Documents\PORTFOLIO PROJECT\POWER BI PROJECT\Crypto Market Tracker" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 610ce0d1-95b6-5761-85ca-307414d4d26b
+
+	annotation PBI_ResultType = Text
+

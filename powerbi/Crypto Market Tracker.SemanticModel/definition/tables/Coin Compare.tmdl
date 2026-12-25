@@ -1,0 +1,19 @@
+/// Second copy of the coin list, used to compare two coins.
+table 'Coin Compare'
+	isHidden
+	lineageTag: 61d1d4cc-6b62-4073-b67e-c80a82d85f64
+
+	column 'Compare ID'
+		lineageTag: aaf2ab74-8554-4e39-8bd3-378ef763de69
+		isNameInferred
+		sourceColumn: [Compare ID]
+
+	column 'Compare Symbol'
+		lineageTag: eae505fd-f60f-41b4-bbd8-5f7ad7882c64
+		isNameInferred
+		sourceColumn: [Compare Symbol]
+
+	partition 'Coin Compare' = calculated
+		mode: import
+		source = SELECTCOLUMNS(Coin, "Compare ID", Coin[Coin ID], "Compare Symbol", Coin[Symbol])
+

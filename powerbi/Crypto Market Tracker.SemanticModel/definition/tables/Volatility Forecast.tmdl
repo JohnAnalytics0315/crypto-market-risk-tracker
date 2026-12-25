@@ -1,0 +1,91 @@
+table 'Volatility Forecast'
+	lineageTag: 012a24e5-6838-504e-8fe4-bf81ab50a1c9
+
+	column 'Coin ID'
+		dataType: string
+		isHidden
+		lineageTag: 5b15013d-3fe7-5338-84bc-fb70f9c1c443
+		summarizeBy: none
+		sourceColumn: coin_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Origin Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 9464bead-c031-55ea-9bfb-ccdf2a354104
+		summarizeBy: none
+		sourceColumn: origin_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Kind
+		dataType: string
+		lineageTag: 84e9bc9b-7a35-505f-a4a0-8fca09929d13
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = User
+
+	column Model
+		dataType: string
+		lineageTag: 8ed69b6f-0ff4-5837-a423-6dd3387e583a
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column 'Forecast Volatility'
+		dataType: double
+		isHidden
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d162624e-98f4-5647-8a24-fa4d5dd9f06f
+		summarizeBy: none
+		sourceColumn: volatility_forecast
+
+		annotation SummarizationSetBy = User
+
+	column 'Network Volatility'
+		dataType: double
+		isHidden
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 675e3a48-e31e-5301-9234-68dacfa2fec3
+		summarizeBy: none
+		sourceColumn: network_volatility
+
+		annotation SummarizationSetBy = User
+
+	column 'Naive Volatility'
+		dataType: double
+		isHidden
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 84632962-ee7c-5132-a62e-ee04d3bedf9a
+		summarizeBy: none
+		sourceColumn: naive_volatility
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Volatility'
+		dataType: double
+		isHidden
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 25b34ce3-b9c8-5091-bfa2-43ae014129ce
+		summarizeBy: none
+		sourceColumn: actual_volatility
+
+		annotation SummarizationSetBy = User
+
+	partition 'Volatility Forecast' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectFolder & "\data\export\fact_volatility_forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Selected = Table.SelectColumns(Promoted, {"coin_id", "origin_date", "kind", "model", "volatility_forecast", "network_volatility", "naive_volatility", "actual_volatility"}),
+					Typed = Table.TransformColumnTypes(Selected, {{"coin_id", type text}, {"origin_date", type date}, {"kind", type text}, {"model", type text}, {"volatility_forecast", type number}, {"network_volatility", type number}, {"naive_volatility", type number}, {"actual_volatility", type number}}, "en-US")
+				in
+					Typed
+

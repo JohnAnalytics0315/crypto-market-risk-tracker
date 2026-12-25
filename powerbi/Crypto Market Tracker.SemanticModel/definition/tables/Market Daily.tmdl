@@ -1,0 +1,169 @@
+table 'Market Daily'
+	lineageTag: 732c2b9f-35cb-5bce-964b-8236cbfbb1f2
+
+	column 'Coin ID'
+		dataType: string
+		isHidden
+		lineageTag: 14b240a0-2f18-5f63-b3ab-cc30e0ef9f49
+		summarizeBy: none
+		sourceColumn: coin_id
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: d25794cc-0931-5b32-8bc1-56bf6cad2666
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Open
+		dataType: double
+		formatString: \$#,0.00##
+		lineageTag: 288c4656-3fe0-56f1-a307-a3339c62d955
+		summarizeBy: none
+		sourceColumn: open
+
+		annotation SummarizationSetBy = User
+
+	column High
+		dataType: double
+		formatString: \$#,0.00##
+		lineageTag: 4d8cf3a1-da05-5feb-9fda-15c9eea1c0bf
+		summarizeBy: none
+		sourceColumn: high
+
+		annotation SummarizationSetBy = User
+
+	column Low
+		dataType: double
+		formatString: \$#,0.00##
+		lineageTag: bdb1b924-5165-516f-ab45-d1fd7e0113ff
+		summarizeBy: none
+		sourceColumn: low
+
+		annotation SummarizationSetBy = User
+
+	column Close
+		dataType: double
+		formatString: \$#,0.00##
+		lineageTag: fad44613-279f-56b1-914c-4e45ee5a89e7
+		summarizeBy: none
+		sourceColumn: close
+
+		annotation SummarizationSetBy = User
+
+	column 'Exchange Volume USD'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 67ea7faf-5e00-5190-81c3-e1f62b744705
+		summarizeBy: none
+		sourceColumn: volume_usd
+
+		annotation SummarizationSetBy = User
+
+	column 'Market Cap USD'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 978f2fde-aee2-57e4-9e72-073b5b71a8eb
+		summarizeBy: none
+		sourceColumn: market_cap
+
+		annotation SummarizationSetBy = User
+
+	column 'Market Volume USD'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 71d2ae7f-ab36-5154-a960-664af212b064
+		summarizeBy: none
+		sourceColumn: market_volume_usd
+
+		annotation SummarizationSetBy = User
+
+	column 'Daily Return'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1d665752-f3a3-52cd-9bbc-dbdd17fe746e
+		summarizeBy: none
+		sourceColumn: daily_return
+
+		annotation SummarizationSetBy = User
+
+	column 'Log Return'
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: 4a5370bf-2eb8-54bc-88c0-7c5dfaafce3f
+		summarizeBy: none
+		sourceColumn: log_return
+
+		annotation SummarizationSetBy = User
+
+	column 'MA 7'
+		dataType: double
+		formatString: \$#,0.00##
+		lineageTag: f5df98df-78f4-5231-8e03-39425fd45f99
+		summarizeBy: none
+		sourceColumn: ma_7
+
+		annotation SummarizationSetBy = User
+
+	column 'MA 30'
+		dataType: double
+		formatString: \$#,0.00##
+		lineageTag: 9ec79bc4-2146-5040-9c26-f0dce1a041b4
+		summarizeBy: none
+		sourceColumn: ma_30
+
+		annotation SummarizationSetBy = User
+
+	column 'Volatility 30D'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2cd5e962-3184-5c04-b8ce-2b5f89f8706b
+		summarizeBy: none
+		sourceColumn: volatility_30d
+
+		annotation SummarizationSetBy = User
+
+	column 'Peak Price'
+		dataType: double
+		formatString: \$#,0.00##
+		lineageTag: 0c1d15e2-113c-550c-8980-79bcac263815
+		summarizeBy: none
+		sourceColumn: peak_price
+
+		annotation SummarizationSetBy = User
+
+	column Drawdown
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 052ee389-3dc9-5a97-b7bb-5e2caac72cff
+		summarizeBy: none
+		sourceColumn: drawdown
+
+		annotation SummarizationSetBy = User
+
+	/// Daily return rounded to 0.2 points and held at plus or minus 15%.
+	column 'Return Bin' = IF(NOT ISBLANK('Market Daily'[Daily Return]), ROUND(ROUND(MIN(MAX('Market Daily'[Daily Return], -0.15), 0.15) / 0.002, 0) * 0.002, 3))
+		dataType: double
+		isHidden
+		lineageTag: 7f2d8a2d-2d12-431d-8b0f-2dbc632f57f0
+		summarizeBy: none
+
+	partition 'Market Daily' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectFolder & "\data\export\fact_market_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Selected = Table.SelectColumns(Promoted, {"coin_id", "date", "open", "high", "low", "close", "volume_usd", "market_cap", "market_volume_usd", "daily_return", "log_return", "ma_7", "ma_30", "volatility_30d", "peak_price", "drawdown"}),
+					Typed = Table.TransformColumnTypes(Selected, {{"coin_id", type text}, {"date", type date}, {"open", type number}, {"high", type number}, {"low", type number}, {"close", type number}, {"volume_usd", type number}, {"market_cap", type number}, {"market_volume_usd", type number}, {"daily_return", type number}, {"log_return", type number}, {"ma_7", type number}, {"ma_30", type number}, {"volatility_30d", type number}, {"peak_price", type number}, {"drawdown", type number}}, "en-US")
+				in
+					Typed
+

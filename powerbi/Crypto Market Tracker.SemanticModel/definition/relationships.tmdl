@@ -1,0 +1,24 @@
+relationship f06ae879-c54e-5131-93c5-8da88e2cd804
+	fromColumn: 'Market Daily'.'Coin ID'
+	toColumn: Coin.'Coin ID'
+
+relationship ba417187-d08f-5ef8-b8cb-8ea61a080ac2
+	fromColumn: 'Market Daily'.Date
+	toColumn: Date.Date
+
+relationship 89c4f745-af33-58cf-b66d-6be82d186920
+	fromColumn: 'Price Forecast'.'Coin ID'
+	toColumn: Coin.'Coin ID'
+
+relationship 0101685c-ef5b-5c57-8a7a-eca55a8c726a
+	fromColumn: 'Price Forecast'.'Forecast Date'
+	toColumn: Date.Date
+
+relationship ff4e8fdf-e46d-574d-9765-369f40a78e33
+	fromColumn: 'Volatility Forecast'.'Coin ID'
+	toColumn: Coin.'Coin ID'
+
+relationship 5f69a477-1fc4-55fa-a362-5557d11033be
+	fromColumn: 'Volatility Forecast'.'Origin Date'
+	toColumn: Date.Date
+

@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["Key Measures","Coin","Date","Market Daily","Price Forecast","Volatility Forecast","ProjectFolder"]
+
+ref table 'Key Measures'
+ref table Coin
+ref table Date
+ref table 'Market Daily'
+ref table 'Price Forecast'
+ref table 'Volatility Forecast'
+ref table Period
+ref table 'Coin Compare'
+
+ref cultureInfo en-US
+

@@ -1,0 +1,147 @@
+table 'Price Forecast'
+	lineageTag: 763d4a70-31d7-51fe-ab3b-25993296fa7c
+
+	column 'Coin ID'
+		dataType: string
+		isHidden
+		lineageTag: cd0bb540-dc02-54a6-bd61-286b8123537b
+		summarizeBy: none
+		sourceColumn: coin_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Origin Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f9a4e60a-aada-57df-bf0e-9a31c751d237
+		summarizeBy: none
+		sourceColumn: origin_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Forecast Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 2e24513a-cdc2-53f9-a4c1-9fd5ea03f95d
+		summarizeBy: none
+		sourceColumn: forecast_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Days Ahead'
+		dataType: int64
+		formatString: 0
+		lineageTag: 01820d8b-7339-5b11-8ce6-1f3836cf9315
+		summarizeBy: none
+		sourceColumn: horizon
+
+		annotation SummarizationSetBy = User
+
+	column Kind
+		dataType: string
+		lineageTag: 94c1f623-96bc-5a99-9c67-44292d447416
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = User
+
+	column Model
+		dataType: string
+		lineageTag: 8ce7fd4d-3efb-56d3-9fbc-173c2cc0f560
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column 'Forecast Price'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00##
+		lineageTag: c67a0d9e-4d54-5595-866b-bcfd1ad41764
+		summarizeBy: none
+		sourceColumn: price_forecast
+
+		annotation SummarizationSetBy = User
+
+	column 'Low 80'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00##
+		lineageTag: 3855ecff-ce07-5db5-9d5a-54ab947b2fc2
+		summarizeBy: none
+		sourceColumn: low_80
+
+		annotation SummarizationSetBy = User
+
+	column 'High 80'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00##
+		lineageTag: dc1a8bd1-c604-57a8-a498-58c4719446a6
+		summarizeBy: none
+		sourceColumn: high_80
+
+		annotation SummarizationSetBy = User
+
+	column 'Network Price'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00##
+		lineageTag: 0f5f150e-bc74-5cce-8959-9cccb5feeef4
+		summarizeBy: none
+		sourceColumn: network_price
+
+		annotation SummarizationSetBy = User
+
+	column 'Naive Price'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00##
+		lineageTag: c1d571e3-85de-59ff-8b5e-59416803b17d
+		summarizeBy: none
+		sourceColumn: naive_price
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Price'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00##
+		lineageTag: baf78528-801a-587a-b03d-a229bef6618e
+		summarizeBy: none
+		sourceColumn: actual_price
+
+		annotation SummarizationSetBy = User
+
+	column 'Low 90'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00##
+		lineageTag: 8356146b-f4ad-4607-a45b-1af153c2277a
+		summarizeBy: none
+		sourceColumn: low_90
+
+	column 'High 90'
+		dataType: double
+		isHidden
+		formatString: \$#,0.00##
+		lineageTag: 690012c2-0523-4182-b350-35454fbb9f5a
+		summarizeBy: none
+		sourceColumn: high_90
+
+	partition 'Price Forecast' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectFolder & "\data\export\fact_price_forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Selected = Table.SelectColumns(Promoted, {"coin_id", "origin_date", "forecast_date", "horizon", "kind", "model", "price_forecast", "low_80", "high_80", "low_90", "high_90", "network_price", "naive_price", "actual_price"}),
+					Typed = Table.TransformColumnTypes(Selected, {{"coin_id", type text}, {"origin_date", type date}, {"forecast_date", type date}, {"horizon", Int64.Type}, {"kind", type text}, {"model", type text}, {"price_forecast", type number}, {"low_80", type number}, {"high_80", type number}, {"low_90", type number}, {"high_90", type number}, {"network_price", type number}, {"naive_price", type number}, {"actual_price", type number}}, "en-US")
+				in
+					Typed
+

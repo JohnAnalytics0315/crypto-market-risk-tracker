@@ -1,0 +1,50 @@
+table Coin
+	lineageTag: 0fad489f-f24f-516f-94c4-f7f05168989c
+
+	column 'Coin ID'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 8839bba1-df02-5bce-b603-66b9821a80d7
+		summarizeBy: none
+		sourceColumn: coin_id
+
+		annotation SummarizationSetBy = User
+
+	column Symbol
+		dataType: string
+		lineageTag: 91879b40-e07f-55ac-8b75-65148a815e1b
+		summarizeBy: none
+		sourceColumn: symbol
+		sortByColumn: 'Coin Order'
+
+		annotation SummarizationSetBy = User
+
+	column Coin
+		dataType: string
+		lineageTag: 17824c48-6ac2-5500-8910-732a9583c47b
+		summarizeBy: none
+		sourceColumn: coin_name
+		sortByColumn: 'Coin Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Coin Order'
+		dataType: int64
+		isHidden
+		lineageTag: 7f14f131-d35c-4536-bcf2-285fde0777a8
+		summarizeBy: none
+		sourceColumn: coin_order
+
+	partition Coin = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectFolder & "\data\export\dim_coin.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Selected = Table.SelectColumns(Promoted, {"coin_id", "symbol", "coin_name"}),
+					Ordered = Table.AddIndexColumn(Selected, "coin_order", 1, 1, Int64.Type),
+					Typed = Table.TransformColumnTypes(Ordered, {{"coin_id", type text}, {"symbol", type text}, {"coin_name", type text}, {"coin_order", Int64.Type}}, "en-US")
+				in
+					Typed
+

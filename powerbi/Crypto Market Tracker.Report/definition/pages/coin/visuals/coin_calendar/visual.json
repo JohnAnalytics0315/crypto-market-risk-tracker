@@ -1,0 +1,312 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "coin_calendar",
+  "position": {
+    "x": 290,
+    "y": 508,
+    "z": 4,
+    "height": 290,
+    "width": 1150,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date",
+              "active": true,
+              "displayName": "date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Year Return"
+                }
+              },
+              "queryRef": "Key Measures.Year Return",
+              "nativeQueryRef": "Year Return",
+              "active": false,
+              "displayName": "r"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Date"
+                  }
+                },
+                "Property": "Date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"width\":1150,\"height\":290,\"padding\":0,\"autosize\":\"none\",\"config\":{\"text\":{\"font\":\"Bahnschrift, ''Segoe UI'', sans-serif\"},\"axis\":{\"labelFont\":\"Bahnschrift, ''Segoe UI'', sans-serif\"}},\"signals\":[{\"name\":\"words\",\"value\":[\"No\",\"One\",\"Two\",\"Three\",\"Four\",\"Five\",\"Six\",\"Seven\",\"Eight\",\"Nine\",\"Ten\"]},{\"name\":\"run\",\"update\":\"data(''runs'').length?data(''runs'')[0]:{n:0,to:0}\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"d\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.r)\"},{\"type\":\"joinaggregate\",\"ops\":[\"min\",\"max\",\"min\"],\"fields\":[\"date\",\"r\",\"r\"],\"as\":[\"d1\",\"hi\",\"lo\"]},{\"type\":\"formula\",\"expr\":\"datetime(year(datum.d1),month(datum.d1),date(datum.d1)-1)\",\"as\":\"d0\"},{\"type\":\"formula\",\"expr\":\"(day(datum.d0)+6)%7\",\"as\":\"wd\"},{\"type\":\"formula\",\"expr\":\"datum.wd+round((datum.date-datum.d0)/864e5)\",\"as\":\"k\"},{\"type\":\"formula\",\"expr\":\"1064/(floor((datum.wd+365)/7)+1)\",\"as\":\"W\"},{\"type\":\"formula\",\"expr\":\"336+floor(datum.k/7)*datum.W+.8\",\"as\":\"x\"},{\"type\":\"formula\",\"expr\":\"556+(datum.k%7)*18.6\",\"as\":\"y\"},{\"type\":\"formula\",\"expr\":\"datum.r<0?0:1\",\"as\":\"stop\"},{\"type\":\"window\",\"sort\":{\"field\":\"date\",\"order\":\"ascending\"},\"ops\":[\"sum\"],\"fields\":[\"stop\"],\"as\":[\"g\"],\"params\":[null],\"frame\":[null,0]}]},{\"name\":\"best\",\"source\":\"d\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.r==datum.hi\"}]},{\"name\":\"worst\",\"source\":\"d\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.r==datum.lo\"}]},{\"name\":\"ups\",\"source\":\"d\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.r>0\"}]},{\"name\":\"downs\",\"source\":\"d\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.r<0\"}]},{\"name\":\"runs\",\"source\":\"downs\",\"transform\":[{\"type\":\"aggregate\",\"groupby\":[\"g\"],\"ops\":[\"count\",\"max\"],\"fields\":[null,\"date\"],\"as\":[\"n\",\"to\"]},{\"type\":\"joinaggregate\",\"ops\":[\"max\"],\"fields\":[\"n\"],\"as\":[\"top\"]},{\"type\":\"filter\",\"expr\":\"datum.n==datum.top\"},{\"type\":\"collect\",\"sort\":{\"field\":\"to\"}}]},{\"name\":\"wk\",\"values\":[{\"i\":0,\"t\":\"Mon\"},{\"i\":2,\"t\":\"Wed\"},{\"i\":4,\"t\":\"Fri\"},{\"i\":6,\"t\":\"Sun\"}]},{\"name\":\"sw\",\"values\":[{\"i\":0,\"r\":-0.07},{\"i\":1,\"r\":-0.0525},{\"i\":2,\"r\":-0.035},{\"i\":3,\"r\":-0.0175},{\"i\":4,\"r\":0.0},{\"i\":5,\"r\":0.0175},{\"i\":6,\"r\":0.035},{\"i\":7,\"r\":0.0525},{\"i\":8,\"r\":0.07}]}],\"scales\":[],\"marks\":[{\"type\":\"group\",\"encode\":{\"update\":{\"x\":{\"value\":-290},\"y\":{\"value\":-508}}},\"marks\":[{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":336},\"y\":{\"value\":538},\"text\":{\"value\":\"Every day of the year\"},\"fontSize\":{\"value\":18},\"fill\":{\"value\":\"#10332b\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":1128},\"y\":{\"value\":537},\"text\":{\"value\":\"Fell 7%\"},\"fontSize\":{\"value\":12},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"right\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":1330},\"y\":{\"value\":537},\"text\":{\"value\":\"Rose 7%\"},\"fontSize\":{\"value\":12},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}},{\"type\":\"rect\",\"encode\":{\"update\":{\"x\":{\"signal\":\"1138+datum.i*20.4\"},\"y\":{\"value\":526},\"width\":{\"value\":19},\"height\":{\"value\":14},\"fill\":{\"signal\":\"''rgb(''+round(219+((datum.r>0?10:207)-219)*pow(min(1,abs(datum.r)/.07),.7))+'',''+round(230+((datum.r>0?90:45)-230)*pow(min(1,abs(datum.r)/.07),.7))+'',''+round(221+((datum.r>0?70:120)-221)*pow(min(1,abs(datum.r)/.07),.7))+'')''\"}}},\"from\":{\"data\":\"sw\"}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":326},\"y\":{\"signal\":\"569+datum.i*18.6\"},\"text\":{\"signal\":\"datum.t\"},\"fontSize\":{\"value\":12},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"right\"}}},\"from\":{\"data\":\"wk\"}},{\"type\":\"rect\",\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x\"},\"y\":{\"signal\":\"datum.y\"},\"width\":{\"signal\":\"datum.W-1.8\"},\"height\":{\"value\":16.8},\"fill\":{\"signal\":\"''rgb(''+round(219+((datum.r>0?10:207)-219)*pow(min(1,abs(datum.r)/.07),.7))+'',''+round(230+((datum.r>0?90:45)-230)*pow(min(1,abs(datum.r)/.07),.7))+'',''+round(221+((datum.r>0?70:120)-221)*pow(min(1,abs(datum.r)/.07),.7))+'')''\"},\"tooltip\":{\"signal\":\"{''Date'':timeFormat(datum.date,''%a %-d %b %Y''),''Change'':(round(abs(datum.r)*1000)==0?'''':datum.r>0?''+'':''−'')+format(abs(datum.r)*100,'',.1f'')+''%''}\"}}},\"from\":{\"data\":\"d\"}},{\"type\":\"rule\",\"encode\":{\"update\":{\"x\":{\"value\":336},\"y\":{\"value\":708},\"x2\":{\"value\":1400},\"y2\":{\"value\":708},\"stroke\":{\"value\":\"#cddad1\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":336},\"y\":{\"value\":750},\"text\":{\"signal\":\"data(''ups'').length+'' up, ''+data(''downs'').length+'' down''\"},\"fontSize\":{\"value\":28},\"fill\":{\"value\":\"#10332b\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":336},\"y\":{\"value\":774},\"text\":{\"value\":\"Days in the last 12 months\"},\"fontSize\":{\"value\":13.5},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":612},\"y\":{\"value\":750},\"text\":{\"signal\":\"(round(abs(datum.r)*1000)==0?'''':datum.r>0?''+'':''−'')+format(abs(datum.r)*100,'',.1f'')+''%''\"},\"fontSize\":{\"value\":28},\"fill\":{\"value\":\"#0a5a46\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"left\"}}},\"from\":{\"data\":\"best\"}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":612},\"y\":{\"value\":774},\"text\":{\"signal\":\"''Best day, ''+timeFormat(datum.date,''%-d %B'')\"},\"fontSize\":{\"value\":13.5},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}},\"from\":{\"data\":\"best\"}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":888},\"y\":{\"value\":750},\"text\":{\"signal\":\"(round(abs(datum.r)*1000)==0?'''':datum.r>0?''+'':''−'')+format(abs(datum.r)*100,'',.1f'')+''%''\"},\"fontSize\":{\"value\":28},\"fill\":{\"value\":\"#cf2d78\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"left\"}}},\"from\":{\"data\":\"worst\"}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":888},\"y\":{\"value\":774},\"text\":{\"signal\":\"''Worst day, ''+timeFormat(datum.date,''%-d %B'')\"},\"fontSize\":{\"value\":13.5},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}},\"from\":{\"data\":\"worst\"}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":1164},\"y\":{\"value\":750},\"text\":{\"signal\":\"run.n+(run.n==1?'' day'':'' days'')\"},\"fontSize\":{\"value\":28},\"fill\":{\"value\":\"#10332b\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":1164},\"y\":{\"value\":774},\"text\":{\"signal\":\"''Longest losing run, to ''+timeFormat(run.to,''%-d %B'')\"},\"fontSize\":{\"value\":13.5},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}}]}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "290D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1150D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"date\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"r\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calendar of daily gains and losses over 12 months'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

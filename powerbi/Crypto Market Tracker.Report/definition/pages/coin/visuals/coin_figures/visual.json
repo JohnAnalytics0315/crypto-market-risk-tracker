@@ -1,0 +1,338 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "coin_figures",
+  "position": {
+    "x": 24,
+    "y": 508,
+    "z": 3,
+    "height": 290,
+    "width": 262,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Market Cap"
+                }
+              },
+              "queryRef": "Key Measures.Market Cap",
+              "nativeQueryRef": "Market Cap",
+              "displayName": "cap"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Traded Latest Day"
+                }
+              },
+              "queryRef": "Key Measures.Traded Latest Day",
+              "nativeQueryRef": "Traded Latest Day",
+              "displayName": "traded"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Volatility 30D (Latest)"
+                }
+              },
+              "queryRef": "Key Measures.Volatility 30D (Latest)",
+              "nativeQueryRef": "Volatility 30D (Latest)",
+              "displayName": "vol"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Drawdown (Latest)"
+                }
+              },
+              "queryRef": "Key Measures.Drawdown (Latest)",
+              "nativeQueryRef": "Drawdown (Latest)",
+              "displayName": "dd"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Record High"
+                }
+              },
+              "queryRef": "Key Measures.Record High",
+              "nativeQueryRef": "Record High",
+              "displayName": "peak"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"width\":262,\"height\":290,\"padding\":0,\"autosize\":\"none\",\"config\":{\"text\":{\"font\":\"Bahnschrift, ''Segoe UI'', sans-serif\"},\"axis\":{\"labelFont\":\"Bahnschrift, ''Segoe UI'', sans-serif\"}},\"signals\":[{\"name\":\"words\",\"value\":[\"No\",\"One\",\"Two\",\"Three\",\"Four\",\"Five\",\"Six\",\"Seven\",\"Eight\",\"Nine\",\"Ten\"]},{\"name\":\"r\",\"update\":\"data(''dataset'')[0]||{cap:0,traded:0,vol:0,dd:0,peak:0}\"}],\"data\":[{\"name\":\"dataset\"}],\"scales\":[],\"marks\":[{\"type\":\"group\",\"encode\":{\"update\":{\"x\":{\"value\":-24},\"y\":{\"value\":-508}}},\"marks\":[{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":538},\"text\":{\"value\":\"Market cap\"},\"fontSize\":{\"value\":14},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":262},\"y\":{\"value\":538},\"text\":{\"signal\":\"(r.cap>=1e12?''$''+format(r.cap/1e12,'',.2f'')+''T'':r.cap>=1e9?''$''+format(r.cap/1e9,'',.1f'')+''B'':r.cap>=1e6?''$''+format(r.cap/1e6,'',.1f'')+''M'':r.cap>=1000?''$''+format(r.cap,'',.0f''):r.cap>=1?''$''+format(r.cap,'',.2f''):''$''+format(r.cap,''.4f''))\"},\"fontSize\":{\"value\":18},\"fill\":{\"value\":\"#10332b\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"right\"}}}},{\"type\":\"rule\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":555},\"x2\":{\"value\":262},\"y2\":{\"value\":555},\"stroke\":{\"value\":\"#cddad1\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":585},\"text\":{\"value\":\"Traded per day\"},\"fontSize\":{\"value\":14},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":262},\"y\":{\"value\":585},\"text\":{\"signal\":\"(r.traded>=1e12?''$''+format(r.traded/1e12,'',.2f'')+''T'':r.traded>=1e9?''$''+format(r.traded/1e9,'',.1f'')+''B'':r.traded>=1e6?''$''+format(r.traded/1e6,'',.1f'')+''M'':r.traded>=1000?''$''+format(r.traded,'',.0f''):r.traded>=1?''$''+format(r.traded,'',.2f''):''$''+format(r.traded,''.4f''))\"},\"fontSize\":{\"value\":18},\"fill\":{\"value\":\"#10332b\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"right\"}}}},{\"type\":\"rule\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":602},\"x2\":{\"value\":262},\"y2\":{\"value\":602},\"stroke\":{\"value\":\"#cddad1\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":632},\"text\":{\"value\":\"30-day volatility\"},\"fontSize\":{\"value\":14},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":262},\"y\":{\"value\":632},\"text\":{\"signal\":\"format(r.vol,''.0%'')\"},\"fontSize\":{\"value\":18},\"fill\":{\"value\":\"#10332b\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"right\"}}}},{\"type\":\"rule\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":649},\"x2\":{\"value\":262},\"y2\":{\"value\":649},\"stroke\":{\"value\":\"#cddad1\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":679},\"text\":{\"value\":\"Below record high\"},\"fontSize\":{\"value\":14},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":262},\"y\":{\"value\":679},\"text\":{\"signal\":\"(round(abs(r.dd)*100)==0?'''':r.dd>0?''+'':''−'')+format(abs(r.dd)*100,'',.0f'')+''%''\"},\"fontSize\":{\"value\":18},\"fill\":{\"value\":\"#10332b\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"right\"}}}},{\"type\":\"rule\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":696},\"x2\":{\"value\":262},\"y2\":{\"value\":696},\"stroke\":{\"value\":\"#cddad1\"},\"strokeWidth\":{\"value\":1}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":40},\"y\":{\"value\":726},\"text\":{\"value\":\"Record high\"},\"fontSize\":{\"value\":14},\"fill\":{\"value\":\"#4f6b62\"},\"fontWeight\":{\"value\":400},\"align\":{\"value\":\"left\"}}}},{\"type\":\"text\",\"encode\":{\"update\":{\"x\":{\"value\":262},\"y\":{\"value\":726},\"text\":{\"signal\":\"(r.peak>=1e12?''$''+format(r.peak/1e12,'',.2f'')+''T'':r.peak>=1e9?''$''+format(r.peak/1e9,'',.1f'')+''B'':r.peak>=1e6?''$''+format(r.peak/1e6,'',.1f'')+''M'':r.peak>=1000?''$''+format(r.peak,'',.0f''):r.peak>=1?''$''+format(r.peak,'',.2f''):''$''+format(r.peak,''.4f''))\"},\"fontSize\":{\"value\":18},\"fill\":{\"value\":\"#10332b\"},\"fontWeight\":{\"value\":600},\"align\":{\"value\":\"right\"}}}}]}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "290D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "262D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"cap\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"traded\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"vol\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"dd\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"peak\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Key figures of the selected coin'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

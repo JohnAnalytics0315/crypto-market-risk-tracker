@@ -1,0 +1,409 @@
+table 'Key Measures'
+	lineageTag: 94a3fa2c-92e4-54f7-a807-fc5253e5fa88
+
+	/// Close on the last day in the selection. Needs one coin.
+	measure Price =
+			VAR LastDay = MAX('Market Daily'[Date])
+			RETURN
+			    IF(
+			        HASONEVALUE(Coin[Coin ID]),
+			        CALCULATE(AVERAGE('Market Daily'[Close]), 'Market Daily'[Date] = LastDay)
+			    )
+		formatString: \$#,0.00##
+		displayFolder: Market
+		lineageTag: 68d3822c-c8eb-5fd0-b9e0-4b66ca3b1c07
+
+	/// Market cap on the last day available. CoinGecko history covers about one year.
+	measure 'Market Cap' =
+			VAR LastDay = CALCULATE(MAX('Market Daily'[Date]), NOT ISBLANK('Market Daily'[Market Cap USD]))
+			RETURN
+			    CALCULATE(SUM('Market Daily'[Market Cap USD]), 'Market Daily'[Date] = LastDay)
+		formatString: \$#,0
+		displayFolder: Market
+		lineageTag: 612e71bc-af32-5396-a01e-f26f525d3d09
+
+	/// Annualised 30-day volatility on the last day.
+	measure 'Volatility 30D (Latest)' =
+			VAR LastDay = MAX('Market Daily'[Date])
+			RETURN
+			    IF(
+			        HASONEVALUE(Coin[Coin ID]),
+			        CALCULATE(AVERAGE('Market Daily'[Volatility 30D]), 'Market Daily'[Date] = LastDay)
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Risk
+		lineageTag: 2ac61942-2306-57ca-bab4-697aa8dc9e6b
+
+	/// Distance below the highest price in the data.
+	measure 'Drawdown (Latest)' =
+			VAR LastDay = MAX('Market Daily'[Date])
+			RETURN
+			    IF(
+			        HASONEVALUE(Coin[Coin ID]),
+			        CALCULATE(AVERAGE('Market Daily'[Drawdown]), 'Market Daily'[Date] = LastDay)
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Risk
+		lineageTag: 5d8fe294-d85e-5ec3-877b-0fa8b703efed
+
+	/// Lower end of the 80% range.
+	measure 'Price Forecast Low' =
+			IF(
+			    HASONEVALUE(Coin[Coin ID]),
+			    CALCULATE(AVERAGE('Price Forecast'[Low 80]), 'Price Forecast'[Kind] = "Live")
+			)
+		formatString: \$#,0.00##
+		displayFolder: Forecast
+		lineageTag: fa7ec999-058f-59ad-963e-fd8ffb1607bc
+
+	/// Upper end of the 80% range.
+	measure 'Price Forecast High' =
+			IF(
+			    HASONEVALUE(Coin[Coin ID]),
+			    CALCULATE(AVERAGE('Price Forecast'[High 80]), 'Price Forecast'[Kind] = "Live")
+			)
+		formatString: \$#,0.00##
+		displayFolder: Forecast
+		lineageTag: cf143aa6-7e53-50b8-bcfa-9fc6af1e6c3a
+
+	/// Annualised volatility expected over the next 7 days.
+	measure 'Volatility Forecast (Live)' = CALCULATE(AVERAGE('Volatility Forecast'[Forecast Volatility]), 'Volatility Forecast'[Kind] = "Live")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Forecast
+		lineageTag: a2cd8539-ea7a-5d08-99ad-73755d139c85
+
+	/// Lower end of the 90% range.
+	measure 'Price Forecast Low 90' =
+			IF(
+			    HASONEVALUE(Coin[Coin ID]),
+			    CALCULATE(AVERAGE('Price Forecast'[Low 90]), 'Price Forecast'[Kind] = "Live")
+			)
+		formatString: \$#,0.00##
+		displayFolder: Forecast
+		lineageTag: 27c0a738-8763-4dd1-963a-71b016b0189b
+
+	/// Upper end of the 90% range.
+	measure 'Price Forecast High 90' =
+			IF(
+			    HASONEVALUE(Coin[Coin ID]),
+			    CALCULATE(AVERAGE('Price Forecast'[High 90]), 'Price Forecast'[Kind] = "Live")
+			)
+		formatString: \$#,0.00##
+		displayFolder: Forecast
+		lineageTag: 11a5788c-ba9e-455c-ae17-487bbc961ecb
+
+	/// Share of test prices inside the 90% range. Target is 90%.
+	measure 'Price Range Coverage 90' =
+			VAR TestRows = FILTER('Price Forecast', 'Price Forecast'[Kind] = "Test")
+			VAR Inside =
+			    FILTER(
+			        TestRows,
+			        'Price Forecast'[Actual Price] >= 'Price Forecast'[Low 90] && 'Price Forecast'[Actual Price] <= 'Price Forecast'[High 90]
+			    )
+			RETURN
+			    DIVIDE(COUNTROWS(Inside), COUNTROWS(TestRows))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Forecast
+		lineageTag: da290d21-716b-4584-8cf5-7d1a5699376b
+
+	/// Last completed day in the whole model.
+	measure 'Data Date' = CALCULATE(MAX('Market Daily'[Date]), REMOVEFILTERS())
+		formatString: yyyy-mm-dd
+		displayFolder: Dashboard
+		lineageTag: f64d857a-1a53-4318-ac49-834ad81a48bd
+
+	/// Text for the status pill.
+	measure 'Data Status' = "Data to " & FORMAT([Data Date], "d MMMM yyyy", "en-US")
+		displayFolder: Dashboard
+		lineageTag: 887509ba-6991-4829-ad29-730be2e6caa7
+
+	/// First close used for the selected period. One year when nothing is selected.
+	measure 'Period Start' = [Data Date] - SELECTEDVALUE(Period[Days], 365)
+		formatString: yyyy-mm-dd
+		displayFolder: Dashboard
+		lineageTag: e119a51d-5f7a-4267-bc82-57a34472af96
+
+	/// Selected period in words.
+	measure 'Period Label' = SWITCH(SELECTEDVALUE(Period[Days], 365), 30, "30 days", 90, "90 days", 365, "12 months", "all years")
+		displayFolder: Dashboard
+		lineageTag: 7f4774c8-beb4-4fd4-845d-5d9671ca5e5e
+
+	/// Close on each day of the period. Weekly points plus the first day when all years are selected.
+	measure 'Period Close' =
+			VAR CurrentDay = MAX('Date'[Date])
+			VAR LastDay = [Data Date]
+			VAR Days = SELECTEDVALUE(Period[Days], 365)
+			VAR FirstDay = CALCULATE(MIN('Market Daily'[Date]), REMOVEFILTERS('Date'))
+			RETURN
+			    IF(
+			        CurrentDay <= LastDay && CurrentDay >= LastDay - Days && (Days <= 365 || MOD(INT(LastDay - CurrentDay), 7) = 0 || CurrentDay = FirstDay),
+			        AVERAGE('Market Daily'[Close])
+			    )
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: 58d08854-4baf-43a5-90bb-fd4f36fba5ce
+
+	/// Combined market cap of the 10 coins on each day. CoinGecko history covers about one year.
+	measure 'Market Value Day' = SUM('Market Daily'[Market Cap USD])
+		formatString: \$#,0
+		displayFolder: Dashboard
+		lineageTag: f120ee71-d618-4861-af81-3fdaf7bb5e1d
+
+	/// Open on each of the last 110 days.
+	measure 'Candle Open' = IF(MAX('Date'[Date]) > [Data Date] - 110, AVERAGE('Market Daily'[Open]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: dc68fef0-df23-4599-b2a6-05b3bab3cf3e
+
+	/// High on each of the last 110 days.
+	measure 'Candle High' = IF(MAX('Date'[Date]) > [Data Date] - 110, AVERAGE('Market Daily'[High]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: 482d5d7d-7375-4142-bba1-3d58e2843d8c
+
+	/// Low on each of the last 110 days.
+	measure 'Candle Low' = IF(MAX('Date'[Date]) > [Data Date] - 110, AVERAGE('Market Daily'[Low]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: dfc7973b-a370-4a19-ac48-727ee22e497a
+
+	/// Close on each of the last 110 days.
+	measure 'Candle Close' = IF(MAX('Date'[Date]) > [Data Date] - 110, AVERAGE('Market Daily'[Close]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: ec1245d5-7656-4d17-8965-062f57b0218d
+
+	/// Latest close against the close 30 days earlier.
+	measure 'Price Change 30D' =
+			VAR StartDay = [Data Date] - 30
+			VAR StartPrice = CALCULATE(AVERAGE('Market Daily'[Close]), 'Market Daily'[Date] = StartDay)
+			RETURN
+			    IF(HASONEVALUE(Coin[Coin ID]) && NOT ISBLANK(StartPrice), [Price] / StartPrice - 1)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 02c0000f-21c8-4b5b-8a82-e9e9a58d9899
+
+	/// Market volume on the last day available.
+	measure 'Traded Latest Day' =
+			VAR LastDay = CALCULATE(MAX('Market Daily'[Date]), NOT ISBLANK('Market Daily'[Market Volume USD]))
+			RETURN
+			    CALCULATE(SUM('Market Daily'[Market Volume USD]), 'Market Daily'[Date] = LastDay)
+		formatString: \$#,0
+		displayFolder: Dashboard
+		lineageTag: 7c97f249-cd7d-4d4c-8ae2-d4b8b2d6ecc2
+
+	/// Annualised volatility of daily returns in the selected period.
+	measure 'Period Risk' =
+			VAR FirstDay = [Period Start]
+			RETURN
+			    IF(HASONEVALUE(Coin[Coin ID]), CALCULATE(STDEV.S('Market Daily'[Log Return]), 'Market Daily'[Date] > FirstDay) * SQRT(365))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: e203ff29-0dc4-4c99-a312-1bb15c853fbf
+
+	/// Correlation of daily returns between two coins in the selected period.
+	measure 'Coin Correlation' =
+			VAR FirstDay = [Period Start]
+			VAR Other = SELECTEDVALUE('Coin Compare'[Compare ID])
+			VAR Pairs =
+			    FILTER(
+			        ADDCOLUMNS(
+			            CALCULATETABLE(VALUES('Market Daily'[Date]), 'Market Daily'[Date] > FirstDay),
+			            "@X", CALCULATE(AVERAGE('Market Daily'[Log Return])),
+			            "@Y", CALCULATE(AVERAGE('Market Daily'[Log Return]), REMOVEFILTERS(Coin), 'Market Daily'[Coin ID] = Other)
+			        ),
+			        NOT ISBLANK([@X]) && NOT ISBLANK([@Y])
+			    )
+			VAR MeanX = AVERAGEX(Pairs, [@X])
+			VAR MeanY = AVERAGEX(Pairs, [@Y])
+			VAR Covariance = SUMX(Pairs, ([@X] - MeanX) * ([@Y] - MeanY))
+			VAR Spread = SQRT(SUMX(Pairs, ([@X] - MeanX) ^ 2) * SUMX(Pairs, ([@Y] - MeanY) ^ 2))
+			RETURN
+			    IF(HASONEVALUE(Coin[Coin ID]) && NOT ISBLANK(Other), DIVIDE(Covariance, Spread))
+		formatString: 0.00
+		displayFolder: Dashboard
+		lineageTag: 8fc02aee-d554-4044-bd39-3c9a6a3e9e7b
+
+	/// Lower end of the 80% range in 7 days, as a change from the forecast.
+	measure 'Move Low 80' = CALCULATE(DIVIDE(AVERAGE('Price Forecast'[Low 80]), AVERAGE('Price Forecast'[Forecast Price])) - 1, 'Price Forecast'[Kind] = "Live", 'Price Forecast'[Days Ahead] = 7)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: f70348bf-5bb9-4633-a483-dee5405cc4ee
+
+	/// Upper end of the 80% range in 7 days, as a change from the forecast.
+	measure 'Move High 80' = CALCULATE(DIVIDE(AVERAGE('Price Forecast'[High 80]), AVERAGE('Price Forecast'[Forecast Price])) - 1, 'Price Forecast'[Kind] = "Live", 'Price Forecast'[Days Ahead] = 7)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 3c510f31-809b-4faa-adc6-31c4b68d26b9
+
+	/// Lower end of the 90% range in 7 days, as a change from the forecast.
+	measure 'Move Low 90' = CALCULATE(DIVIDE(AVERAGE('Price Forecast'[Low 90]), AVERAGE('Price Forecast'[Forecast Price])) - 1, 'Price Forecast'[Kind] = "Live", 'Price Forecast'[Days Ahead] = 7)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 8a20cf20-b8ab-46c1-aba1-f94ab90174fb
+
+	/// Upper end of the 90% range in 7 days, as a change from the forecast.
+	measure 'Move High 90' = CALCULATE(DIVIDE(AVERAGE('Price Forecast'[High 90]), AVERAGE('Price Forecast'[Forecast Price])) - 1, 'Price Forecast'[Kind] = "Live", 'Price Forecast'[Days Ahead] = 7)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 82afe3e8-01ef-47b8-a2eb-da0ae0a645e0
+
+	/// Annualised volatility over the last 7 days.
+	measure 'Volatility Last 7D' = CALCULATE(AVERAGE('Volatility Forecast'[Naive Volatility]), 'Volatility Forecast'[Kind] = "Live")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: f86e81cf-63bb-4d31-aa78-6ab6c7e31cec
+
+	/// Combined market cap of the 10 coins on each day of the selected period. History covers about one year.
+	measure 'Market Value Period' = IF(MAX('Date'[Date]) >= [Period Start], [Market Value Day])
+		formatString: \$#,0
+		displayFolder: Dashboard
+		lineageTag: d8dce609-654f-5469-a8e6-7dce548d4294
+
+	/// Distance below the record high on each day of the selected period. Every tenth day when all years are selected.
+	measure 'Period Drawdown' =
+			VAR CurrentDay = MAX('Date'[Date])
+			VAR DayStep = IF(SELECTEDVALUE(Period[Days], 365) > 365, 10, 1)
+			RETURN
+			    IF(CurrentDay > [Period Start] && MOD(INT([Data Date] - CurrentDay), DayStep) = 0, AVERAGE('Market Daily'[Drawdown]))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: a5897182-406b-5150-881c-606ce5f5e8e7
+
+	/// Largest daily gain in the selected period.
+	measure 'Best Day' =
+			VAR FirstDay = [Period Start]
+			RETURN
+			    CALCULATE(MAX('Market Daily'[Daily Return]), 'Market Daily'[Date] > FirstDay)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: cef480d0-0bea-5f96-af98-a2a8fb6658c8
+
+	/// Largest daily loss in the selected period.
+	measure 'Worst Day' =
+			VAR FirstDay = [Period Start]
+			RETURN
+			    CALCULATE(MIN('Market Daily'[Daily Return]), 'Market Daily'[Date] > FirstDay)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: ead9d5aa-e391-5e2f-af3d-177e95924c50
+
+	/// Latest close against the close 365 days earlier.
+	measure 'Price Change 12M' =
+			VAR StartDay = [Data Date] - 365
+			VAR StartPrice = CALCULATE(AVERAGE('Market Daily'[Close]), 'Market Daily'[Date] = StartDay)
+			RETURN
+			    IF(HASONEVALUE(Coin[Coin ID]) && NOT ISBLANK(StartPrice), [Price] / StartPrice - 1)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 781ce8fc-59ec-581e-83b6-33173cbb8e7c
+
+	/// Highest price in the data. Needs one coin.
+	measure 'Record High' = IF(HASONEVALUE(Coin[Coin ID]), MAX('Market Daily'[Peak Price]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: a8a03494-f9a5-569f-97f1-51900f30a6b3
+
+	/// Open on each day of the last 12 months. Needs one coin.
+	measure 'Year Open' = IF(HASONEVALUE(Coin[Coin ID]) && MAX('Date'[Date]) >= [Data Date] - 365, AVERAGE('Market Daily'[Open]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: 48e305a3-c532-5f91-84f7-4c83d729a701
+
+	/// High on each day of the last 12 months. Needs one coin.
+	measure 'Year High' = IF(HASONEVALUE(Coin[Coin ID]) && MAX('Date'[Date]) >= [Data Date] - 365, AVERAGE('Market Daily'[High]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: 1bb781ab-0c38-5694-8e62-692ba2433611
+
+	/// Low on each day of the last 12 months. Needs one coin.
+	measure 'Year Low' = IF(HASONEVALUE(Coin[Coin ID]) && MAX('Date'[Date]) >= [Data Date] - 365, AVERAGE('Market Daily'[Low]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: 986fe15b-b194-5e5e-8409-4dddf07a4cda
+
+	/// Close on each day of the last 12 months. Needs one coin.
+	measure 'Year Close' = IF(HASONEVALUE(Coin[Coin ID]) && MAX('Date'[Date]) >= [Data Date] - 365, AVERAGE('Market Daily'[Close]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: 273daef7-e9a7-5b00-b450-33e1e34deb9d
+
+	/// 30-day average on each day of the last 12 months. Needs one coin.
+	measure 'Year MA 30' = IF(HASONEVALUE(Coin[Coin ID]) && MAX('Date'[Date]) >= [Data Date] - 365, AVERAGE('Market Daily'[MA 30]))
+		formatString: \$#,0.00##
+		displayFolder: Dashboard
+		lineageTag: 6ec4c94b-2085-518f-9dc5-05c0c33b22a9
+
+	/// Daily return on each of the last 365 days. Needs one coin.
+	measure 'Year Return' = IF(HASONEVALUE(Coin[Coin ID]) && MAX('Date'[Date]) > [Data Date] - 365, AVERAGE('Market Daily'[Daily Return]))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: b8753a53-5ff9-5b7e-b9c0-fd52f83981d9
+
+	/// Lower end of the 90% range in 52 weekly tests, 7 days ahead, as a change from the starting price.
+	measure 'Weekly Test Low 90' =
+			VAR CurrentDay = MAX('Date'[Date])
+			VAR LastTest = CALCULATE(MAX('Price Forecast'[Forecast Date]), REMOVEFILTERS(), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			VAR StartPrice = CALCULATE(AVERAGE('Price Forecast'[Naive Price]), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			VAR EndPrice = CALCULATE(AVERAGE('Price Forecast'[Low 90]), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			RETURN
+			    IF(
+			        HASONEVALUE(Coin[Coin ID]) && NOT ISBLANK(StartPrice) && CurrentDay > LastTest - 364 && MOD(INT(LastTest - CurrentDay), 7) = 0,
+			        EndPrice / StartPrice - 1
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: f653dc8d-c0d5-5950-b515-80b2e191131d
+
+	/// Upper end of the 90% range in 52 weekly tests, 7 days ahead, as a change from the starting price.
+	measure 'Weekly Test High 90' =
+			VAR CurrentDay = MAX('Date'[Date])
+			VAR LastTest = CALCULATE(MAX('Price Forecast'[Forecast Date]), REMOVEFILTERS(), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			VAR StartPrice = CALCULATE(AVERAGE('Price Forecast'[Naive Price]), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			VAR EndPrice = CALCULATE(AVERAGE('Price Forecast'[High 90]), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			RETURN
+			    IF(
+			        HASONEVALUE(Coin[Coin ID]) && NOT ISBLANK(StartPrice) && CurrentDay > LastTest - 364 && MOD(INT(LastTest - CurrentDay), 7) = 0,
+			        EndPrice / StartPrice - 1
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: f6941517-bd6f-5f91-b9d1-6b75bb90c9c2
+
+	/// Actual price in 52 weekly tests, 7 days ahead, as a change from the starting price.
+	measure 'Weekly Test Actual' =
+			VAR CurrentDay = MAX('Date'[Date])
+			VAR LastTest = CALCULATE(MAX('Price Forecast'[Forecast Date]), REMOVEFILTERS(), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			VAR StartPrice = CALCULATE(AVERAGE('Price Forecast'[Naive Price]), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			VAR EndPrice = CALCULATE(AVERAGE('Price Forecast'[Actual Price]), 'Price Forecast'[Kind] = "Test", 'Price Forecast'[Days Ahead] = 7)
+			RETURN
+			    IF(
+			        HASONEVALUE(Coin[Coin ID]) && NOT ISBLANK(StartPrice) && CurrentDay > LastTest - 364 && MOD(INT(LastTest - CurrentDay), 7) = 0,
+			        EndPrice / StartPrice - 1
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 03a97ee8-c414-5a9f-b03f-395488118d42
+
+	/// Share of all test prices inside the 90% range, all coins and days. Shown on the weekly test dates.
+	measure 'Weekly Test Coverage' = IF(NOT ISBLANK([Weekly Test Actual]), CALCULATE([Price Range Coverage 90], REMOVEFILTERS()))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 7f56f5fb-b4a4-5b0f-8e74-4f448cd63e3e
+
+	/// Last day of the forecast in words.
+	measure 'Forecast End' = FORMAT(CALCULATE(MAX('Price Forecast'[Forecast Date]), REMOVEFILTERS(), 'Price Forecast'[Kind] = "Live"), "d MMMM", "en-US")
+		displayFolder: Dashboard
+		lineageTag: bc285471-eb29-5ed8-90e1-2674a8bf87d6
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 9a00dabd-685c-5821-bee3-13eac7c5d857
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})
+
